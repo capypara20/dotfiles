@@ -38,9 +38,9 @@ setup() {
   T="$(mktemp -d "${TMPDIR:-/tmp}/skills test.XXXXXX")"
   REPO="$T/repo"
   H="$T/home"
-  mkdir -p "$REPO/skills/hello" "$REPO/skills/world" "$H"
-  printf -- '---\nname: hello\n---\n' > "$REPO/skills/hello/SKILL.md"
-  printf -- '---\nname: world\n---\n' > "$REPO/skills/world/SKILL.md"
+  mkdir -p "$REPO/shared/skills/hello" "$REPO/shared/skills/world" "$H"
+  printf -- '---\nname: hello\n---\n' > "$REPO/shared/skills/hello/SKILL.md"
+  printf -- '---\nname: world\n---\n' > "$REPO/shared/skills/world/SKILL.md"
 
   # 偽の npx：「DISABLE_TELEMETRY の値 と 受け取った引数」を 1 行で書く
   FAKE="$T/fake npx"
@@ -63,7 +63,7 @@ ledger() {
   {
     printf 'type\tname\ttargets\tsource\turl\tnote\n'
     for row in "$@"; do printf '%s\n' "$row"; done
-  } > "$REPO/skills/skills.tsv"
+  } > "$REPO/shared/skills/skills.tsv"
 }
 
 # skills.sh を実行して、出力を OUT・終了コードを CODE に入れる
@@ -161,7 +161,7 @@ t_bad_state_lines_delete_nothing() {
 t_empty_ledger_stops() {
   ledger $'own\thello\tclaude\t\t\t'
   run
-  : > "$REPO/skills/skills.tsv"
+  : > "$REPO/shared/skills/skills.tsv"
   run
   [ "$CODE" -ne 0 ] || fail "空の台帳なのに終了コードが 0 でした"
   assert_contains "$OUT" "台帳が空です"
@@ -249,7 +249,7 @@ t_invalid_row_warns_and_skips_removals() {
 }
 
 t_bom_and_crlf_ledger() {
-  printf '\xEF\xBB\xBFtype\tname\ttargets\tsource\turl\tnote\r\nown\thello\tclaude,agents\t\t\tメモ\r\n' > "$REPO/skills/skills.tsv"
+  printf '\xEF\xBB\xBFtype\tname\ttargets\tsource\turl\tnote\r\nown\thello\tclaude,agents\t\t\tメモ\r\n' > "$REPO/shared/skills/skills.tsv"
   run
   assert_eq "$CODE" 0
   assert_exists "$CLAUDE/hello/SKILL.md"
@@ -293,7 +293,7 @@ t_update_creates_no_bak() {
 }
 
 t_missing_ledger_skips() {
-  rm -f "$REPO/skills/skills.tsv"
+  rm -f "$REPO/shared/skills/skills.tsv"
   run
   assert_eq "$CODE" 0
   assert_contains "$OUT" "台帳がないので飛ばします"

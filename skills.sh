@@ -3,8 +3,8 @@
 # Linux 用 スキル配置スクリプト（コピー方式）
 #
 # やること:
-#   (1) 台帳（skills/skills.tsv）を読む
-#   (2) 自作スキル（skills/<名前>/）を、各ツールが読む場所へ「コピー」する
+#   (1) 台帳（shared/skills/skills.tsv）を読む
+#   (2) 自作スキル（shared/skills/<名前>/）を、各ツールが読む場所へ「コピー」する
 #   (3) 公開スキルを npx skills で入れる
 #   (4) 台帳から消したスキル・選択で外したスキルを片付ける
 #       （消すのは、このスクリプトが入れたものだけ）
@@ -46,7 +46,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="${DOTFILES_SKILLS_REPO:-$SCRIPT_DIR}"
 HOME_DIR="${DOTFILES_SKILLS_HOME:-$HOME}"
 NPX="${DOTFILES_SKILLS_NPX:-npx}"
-LEDGER="$REPO/skills/skills.tsv"
+LEDGER="$REPO/shared/skills/skills.tsv"
 STATE_DIR="$HOME_DIR/.dotfiles-skills"
 
 DRYRUN=0
@@ -418,7 +418,7 @@ run_plan() {
     dst="$(target_dir "${PL_TARGET[$i]}")/${PL_NAME[$i]}"
     label="${PL_NAME[$i]}（${PL_TARGET[$i]}）"
 
-    src="$REPO/skills/${PL_NAME[$i]}"
+    src="$REPO/shared/skills/${PL_NAME[$i]}"
     if [ ! -d "$src" ]; then
       warn "$label: リポジトリに $src がないので飛ばします"
       C_ERROR=$((C_ERROR + 1))

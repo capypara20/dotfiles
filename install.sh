@@ -167,7 +167,7 @@ fi
 # nvim
 # ==================================================================
 step "nvim の設定を配置"
-deploy "nvim" "$DOTDIR/nvim" "$CONFIG_HOME/nvim"
+deploy "nvim" "$DOTDIR/shared/nvim" "$CONFIG_HOME/nvim"
 
 # WSL では IME を切るのに Windows の zenhan.exe を呼ぶ。
 # Linux 側へコピーされた exe は実行権限が落ちていることがあるので付け直す。
@@ -180,7 +180,7 @@ fi
 # bash
 # ==================================================================
 step "bash の設定を配置"
-deploy ".bashrc" "$DOTDIR/bash/.bashrc" "$HOME/.bashrc"
+deploy ".bashrc" "$DOTDIR/linux/bash/.bashrc" "$HOME/.bashrc"
 
 # ==================================================================
 # PowerShell（Linux に pwsh を入れている場合だけ）
@@ -189,7 +189,7 @@ step "PowerShell プロファイルを配置"
 if command -v pwsh >/dev/null 2>&1; then
   # Windows 側と同じく CurrentUserAllHosts（= profile.ps1）に置く
   deploy "PowerShell profile" \
-    "$DOTDIR/powershell/profile.ps1" \
+    "$DOTDIR/shared/powershell/profile.ps1" \
     "$CONFIG_HOME/powershell/profile.ps1"
 else
   skip "pwsh が入っていないので飛ばします"
@@ -200,26 +200,34 @@ fi
 # ==================================================================
 step "VSCode の設定を配置"
 if [ -d "$CONFIG_HOME/Code/User" ]; then
-  deploy "VSCode settings.json" "$DOTDIR/vscode/settings.json" "$CONFIG_HOME/Code/User/settings.json"
+  deploy "VSCode settings.json" "$DOTDIR/shared/vscode/settings.json" "$CONFIG_HOME/Code/User/settings.json"
 else
   skip "VSCode が見つからないので飛ばします"
 fi
 
 # ==================================================================
-# psmux
+# tmux（Linux 専用。Windows では psmux を使う）
 # ==================================================================
-step "psmux の設定を配置"
-deploy "psmux.conf" "$DOTDIR/psmux/psmux.conf" "$CONFIG_HOME/psmux/psmux.conf"
+step "tmux の設定を配置"
+deploy "tmux.conf" "$DOTDIR/linux/tmux/tmux.conf" "$HOME/.tmux.conf"
+
+# ==================================================================
+# git（共通設定）
+#   ~/.config/git/config に置く。~/.gitconfig は PC 専用（gh のログイン
+#   設定など）なので触らない。
+# ==================================================================
+step "git の設定を配置"
+deploy "git config" "$DOTDIR/shared/git/config" "$CONFIG_HOME/git/config"
 
 # ==================================================================
 # Claude Code の指示書
 # ==================================================================
 step "Claude Code の指示書を配置"
-deploy "CLAUDE.md" "$DOTDIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+deploy "CLAUDE.md" "$DOTDIR/shared/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 
 # ==================================================================
 # スキル（Claude Code・Copilot 用）
-#   skills/skills.tsv（台帳）に書いたスキルを配置する。中身は skills.sh。
+#   shared/skills/skills.tsv（台帳）に書いたスキルを配置する。中身は skills.sh。
 #   スキルだけ入れ直したいときは bash skills.sh を直接実行すればよい。
 # ==================================================================
 if [ "$SKIPSKILLS" -eq 1 ]; then
@@ -231,7 +239,7 @@ else
   bash "$DOTDIR/skills.sh"
 fi
 
-# Windows Terminal は Windows 専用のため、ここでは扱わない。
+# Windows Terminal・psmux・scoop は Windows 専用のため、ここでは扱わない。
 
 # ==================================================================
 # 完了メッセージ

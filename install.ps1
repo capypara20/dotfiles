@@ -100,7 +100,7 @@ if ($SkipScoop) {
   }
 
   Step "scoop バケット + アプリ"
-  $AppsJson = Join-Path $DotDir "scoop\scoop-apps.json"
+  $AppsJson = Join-Path $DotDir "windows\scoop\scoop-apps.json"
   if (-not (Test-Path $AppsJson)) {
     Skip "scoop-apps.json が無いので飛ばします"
   } else {
@@ -332,7 +332,7 @@ function Deploy($label, $src, $dst, $isDir) {
 }
 
 Step "nvim の設定を配置"
-Deploy "nvim" (Join-Path $DotDir "nvim") $NvimDst $true
+Deploy "nvim" (Join-Path $DotDir "shared\nvim") $NvimDst $true
 
 Step "PowerShell プロファイルを配置"
 
@@ -343,7 +343,7 @@ if (-not (Get-Command pwsh -ErrorAction SilentlyContinue)) {
   Skip "pwsh が無いので PowerShell 7 用は飛ばします"
 }
 foreach ($t in $ProfileTargets) {
-  Deploy "PowerShell profile" (Join-Path $DotDir "powershell\profile.ps1") $t $false
+  Deploy "PowerShell profile" (Join-Path $DotDir "shared\powershell\profile.ps1") $t $false
 }
 
 # (b) 旧構成（本体1枚＋スタブ2枚）の後片付け。
@@ -375,7 +375,7 @@ if (Test-Path $OldMain) {
 
 Step "VSCode の設定を配置"
 if (Test-Path (Split-Path -Parent $VscodeDst)) {
-  Deploy "VSCode settings.json" (Join-Path $DotDir "vscode\settings.json") $VscodeDst $false
+  Deploy "VSCode settings.json" (Join-Path $DotDir "shared\vscode\settings.json") $VscodeDst $false
 } else {
   Skip "VSCode が見つからないので飛ばします（$VscodeDst）"
 }
@@ -396,7 +396,7 @@ if ($wtTargets.Count -eq 0) {
 }
 
 foreach ($wt in $wtTargets) {
-  Deploy "Windows Terminal settings.json" (Join-Path $DotDir "wterminal\settings.json") $wt $false
+  Deploy "Windows Terminal settings.json" (Join-Path $DotDir "windows\wterminal\settings.json") $wt $false
 }
 
 if ($wtTargets.Count -eq 0) {
@@ -407,14 +407,19 @@ if ($wtTargets.Count -eq 0) {
 }
 
 Step "psmux の設定を配置"
-Deploy "psmux.conf" (Join-Path $DotDir "psmux\psmux.conf") $PsmuxDst $false
+Deploy "psmux.conf" (Join-Path $DotDir "windows\psmux\psmux.conf") $PsmuxDst $false
 
 Step "Claude Code の指示書を配置"
-Deploy "CLAUDE.md" (Join-Path $DotDir "claude\CLAUDE.md") $ClaudeDst $false
+Deploy "CLAUDE.md" (Join-Path $DotDir "shared\claude\CLAUDE.md") $ClaudeDst $false
+
+# git の共通設定は ~/.config/git/config に置く。
+# ~/.gitconfig は PC 専用（ログイン設定など）なので触らない。
+Step "git の設定を配置"
+Deploy "git config" (Join-Path $DotDir "shared\git\config") (Join-Path $ConfigHome "git\config") $false
 
 # ==================================================================
 # (5) スキル（Claude Code・Copilot 用）
-#     skills\skills.tsv（台帳）に書いたスキルを配置する。中身は skills.ps1。
+#     shared\skills\skills.tsv（台帳）に書いたスキルを配置する。中身は skills.ps1。
 #     スキルだけ入れ直したいときは .\skills.ps1 を直接実行すればよい。
 # ==================================================================
 if ($SkipSkills) {

@@ -101,7 +101,9 @@
 		"gitDecoration.untrackedResourceForeground": "#A855F7",
 		"gitDecoration.deletedResourceForeground": "#FF6B6B"
 	},
-	"terminal.integrated.fontFamily": "monospace",
+	// Nerd Font（nvim のアイコン表示に必要）。入っていないPCでは monospace になる
+	"editor.fontFamily": "'RobotoMono Nerd Font', monospace",
+	"terminal.integrated.fontFamily": "'RobotoMono Nerd Font', monospace",
 	"editor.fontWeight": "600",
 	"editor.fontSize": 14,
 	"breadcrumbs.enabled": true,

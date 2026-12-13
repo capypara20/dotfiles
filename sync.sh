@@ -60,13 +60,13 @@ collect() {
 # nvim
 # ==================================================================
 step "nvim の設定を取り込み"
-collect "nvim" "$CONFIG_HOME/nvim" "$DOTDIR/nvim"
+collect "nvim" "$CONFIG_HOME/nvim" "$DOTDIR/shared/nvim"
 
 # ==================================================================
 # bash
 # ==================================================================
 step "bash の設定を取り込み"
-collect ".bashrc" "$HOME/.bashrc" "$DOTDIR/bash/.bashrc"
+collect ".bashrc" "$HOME/.bashrc" "$DOTDIR/linux/bash/.bashrc"
 
 # ==================================================================
 # PowerShell
@@ -74,19 +74,25 @@ collect ".bashrc" "$HOME/.bashrc" "$DOTDIR/bash/.bashrc"
 step "PowerShell プロファイルを取り込み"
 collect "PowerShell profile" \
   "$CONFIG_HOME/powershell/profile.ps1" \
-  "$DOTDIR/powershell/profile.ps1"
+  "$DOTDIR/shared/powershell/profile.ps1"
 
 # ==================================================================
 # VSCode
 # ==================================================================
 step "VSCode の設定を取り込み"
-collect "VSCode settings.json" "$CONFIG_HOME/Code/User/settings.json" "$DOTDIR/vscode/settings.json"
+collect "VSCode settings.json" "$CONFIG_HOME/Code/User/settings.json" "$DOTDIR/shared/vscode/settings.json"
 
 # ==================================================================
-# psmux
+# tmux
 # ==================================================================
-step "psmux の設定を取り込み"
-collect "psmux.conf" "$CONFIG_HOME/psmux/psmux.conf" "$DOTDIR/psmux/psmux.conf"
+step "tmux の設定を取り込み"
+collect "tmux.conf" "$HOME/.tmux.conf" "$DOTDIR/linux/tmux/tmux.conf"
+
+# ==================================================================
+# git（共通設定だけ。~/.gitconfig は PC 専用なので取り込まない）
+# ==================================================================
+step "git の設定を取り込み"
+collect "git config" "$CONFIG_HOME/git/config" "$DOTDIR/shared/git/config"
 
 # ==================================================================
 # Claude Code
@@ -94,9 +100,9 @@ collect "psmux.conf" "$CONFIG_HOME/psmux/psmux.conf" "$DOTDIR/psmux/psmux.conf"
 #   認証情報なので絶対に含めない。
 # ==================================================================
 step "Claude Code の指示書を取り込み"
-collect "CLAUDE.md" "$HOME/.claude/CLAUDE.md" "$DOTDIR/claude/CLAUDE.md"
+collect "CLAUDE.md" "$HOME/.claude/CLAUDE.md" "$DOTDIR/shared/claude/CLAUDE.md"
 
-# Windows Terminal は Windows 専用のため、ここでは扱わない。
+# Windows Terminal・psmux・scoop は Windows 専用のため、ここでは扱わない。
 
 # ==================================================================
 # 完了メッセージ

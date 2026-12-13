@@ -259,7 +259,7 @@ Describe 'Invoke-SkillsMain' {
     $LedgerHeader = "type`tname`ttargets`tsource`turl`tnote"
     function Set-Ledger([string[]]$Rows = @()) {
       $text = (@($LedgerHeader) + $Rows) -join "`n"
-      [IO.File]::WriteAllText((Join-Path $script:Repo 'skills\skills.tsv'), $text + "`n", (New-Object Text.UTF8Encoding($false)))
+      [IO.File]::WriteAllText((Join-Path $script:Repo 'shared\skills\skills.tsv'), $text + "`n", (New-Object Text.UTF8Encoding($false)))
     }
     function Get-InstalledLines {
       $f = Join-Path $script:HomeDir '.dotfiles-skills\installed.txt'
@@ -272,9 +272,9 @@ Describe 'Invoke-SkillsMain' {
     $id = [guid]::NewGuid().ToString('N')
     $script:Repo    = Join-Path $TestDrive "repo-$id"
     $script:HomeDir = Join-Path $TestDrive "home-$id"
-    New-Item -ItemType Directory -Force -Path (Join-Path $script:Repo 'skills\hello') | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $script:Repo 'shared\skills\hello') | Out-Null
     New-Item -ItemType Directory -Force -Path $script:HomeDir | Out-Null
-    Set-Content -LiteralPath (Join-Path $script:Repo 'skills\hello\SKILL.md') -Value "---`nname: hello`n---"
+    Set-Content -LiteralPath (Join-Path $script:Repo 'shared\skills\hello\SKILL.md') -Value "---`nname: hello`n---"
     $env:DOTFILES_SKILLS_REPO = $script:Repo
     $env:DOTFILES_SKILLS_HOME = $script:HomeDir
     $script:Claude = Join-Path $script:HomeDir '.claude\skills'
@@ -408,7 +408,7 @@ Describe 'Invoke-SkillsMain' {
   It '空の台帳なら止まって、何も消さない' {
     Set-Ledger "own`thello`tclaude`t`t`t"
     Invoke-SkillsMain | Out-Null
-    [IO.File]::WriteAllText((Join-Path $script:Repo 'skills\skills.tsv'), '')
+    [IO.File]::WriteAllText((Join-Path $script:Repo 'shared\skills\skills.tsv'), '')
     { Invoke-SkillsMain | Out-Null } | Should -Throw '*台帳が空です*'
     Join-Path $script:Claude 'hello\SKILL.md' | Should -Exist
   }
@@ -463,7 +463,7 @@ Describe 'Invoke-SkillsMain' {
   }
 
   It '台帳がなければ何もせずに終わる' {
-    Remove-Item -LiteralPath (Join-Path $script:Repo 'skills\skills.tsv') -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath (Join-Path $script:Repo 'shared\skills\skills.tsv') -ErrorAction SilentlyContinue
     { Invoke-SkillsMain | Out-Null } | Should -Not -Throw
     $script:Claude | Should -Not -Exist
   }
