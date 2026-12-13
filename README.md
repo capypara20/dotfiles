@@ -280,6 +280,15 @@ git push
 - 置き場所: `~/.config/powershell/profile.local.ps1`（5.1 用と 7 用で共通の1か所）
 - `profile.ps1` の最後で自動的に読み込まれる
 
+Linux の bash も同じ仕組みで、**`~/.bashrc.local`** に書く。
+
+- GitHub には置かない。必要なPCでだけ自分で作るファイル
+- `.bashrc` の最後で「あれば読む」。無いPCでは何も起きない
+- 例: そのPCにだけ入れたツールの PATH
+  ```bash
+  export PATH="$HOME/tools/ghidra:$PATH"
+  ```
+
 ### PowerShell プロファイルが2枚ある理由
 
 Windows PowerShell 5.1 と PowerShell 7 (pwsh) では `$PROFILE` の場所が違うため、

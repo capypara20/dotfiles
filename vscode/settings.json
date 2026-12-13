@@ -170,16 +170,6 @@
 	"files.associations": {
 		"*.ps1": "powershell"
 	},
-	"chat.tools.terminal.autoApprove": {
-		"/^python3 /tmp/interactive_solver\\.py 2>&1 \\| head -80$/": {
-			"approve": true,
-			"matchCommandLine": true
-		},
-		"/^cargo new backend --name backend 2>&1$/": {
-			"approve": true,
-			"matchCommandLine": true
-		}
-	},
 	"explorer.confirmPasteNative": false,
 	// [競合] ローカルは 250 だった
 	"glassit.alpha": 255,
