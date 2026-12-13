@@ -39,6 +39,11 @@ require("lazy").setup({
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
   install = { colorscheme = { "tokyonight", "habamax" } },
+  -- 回線が遅いと、大きいプラグインのダウンロードが既定の 2 分で
+  -- 打ち切られ、いつまでもインストールが終わらない。
+  -- そのため打ち切りまでの時間を延ばし、同時に落とす数も絞る。
+  git = { timeout = 600 }, -- 打ち切りまでの秒数（既定 120）
+  concurrency = 4, -- 同時にダウンロードする数（既定は制限なし）
   checker = {
     enabled = true, -- check for plugin updates periodically
     notify = false, -- notify on update
