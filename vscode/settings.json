@@ -152,10 +152,6 @@
 	"git.confirmSync": false,
 	"python.analysis.typeCheckingMode": "basic",
 	"editor.editContext": false,
-	// [要確認] Linux 時代のパス。Windows では見つからない
-	"markdown-pdf.styles": [
-		"/home/roze123/Developer/App/App-Fin-Track/Doc/test.css"
-	],
 	"markdown-pdf.convertOnSave": false,
 	// 自動で改行する
 	"markdown-pdf.breaks": false,

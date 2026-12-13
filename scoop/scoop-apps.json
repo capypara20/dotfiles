@@ -69,11 +69,6 @@
                      "Info":  ""
                  },
                  {
-                     "Name":  "deno",
-                     "Source":  "main",
-                     "Info":  ""
-                 },
-                 {
                      "Name":  "docker",
                      "Source":  "main",
                      "Info":  ""

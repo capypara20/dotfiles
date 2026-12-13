@@ -28,9 +28,7 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
         │   └── 20_snacks.lua
         └── tools/              ファイラー・その他ツール
             ├── 10_filer.lua
-            ├── 20_hex.lua
-            ├── 30_peek.lua
-            └── 40_ddx.lua
+            └── 20_hex.lua
 ```
 
 ### ルール
@@ -124,9 +122,3 @@ catppuccin は色を**持っている**プラグイン、LazyVim は**どれを�
 - **`<Space>u C`** でライブプレビュー付きの一覧が出る。カーソルを動かすだけで即反映。
   - ただし Enter で確定しても再起動すると戻る。恒久化はファイルの1行を書き換える。
 - 選べる値: `catppuccin-latte` / `catppuccin-frappe` / `catppuccin-macchiato` / `catppuccin-mocha`
-
-### 既知の警告
-
-- 起動時の `[denops] 'C:\Users\capypara20\.deno\bin\deno' is not executable`
-  - `lua/plugins/tools/40_ddx.lua` が指す Deno が未インストール。
-  - Deno を入れるか、ddx / peek を使わないなら該当ファイルを消す。

@@ -116,15 +116,8 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export PATH="$HOME/.fly/bin:$PATH"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
-export NPM_CONFIG_PREFIX="$HOME/.npm-global"
-export PATH="$NPM_CONFIG_PREFIX/bin:$PATH"
 . "$HOME/.cargo/env"
 alias python=python3
-export PATH="$HOME/tools/ghidra:$PATH"
-alias ghidra="~/tools/ghidra/ghidraRun"
 
 # ==================================================================
 # Git状態を表示する関数定義
@@ -183,11 +176,4 @@ export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 
-
-
-export PATH="$HOME/jadx/bin:$PATH"
-export PATH="$PATH:/opt/mssql-tools18/bin"
 alias ime-check="gsettings get org.gnome.desktop.input-sources sources"
-. "/home/roze123/.deno/env"
-export DENO_INSTALL="$HOME/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
