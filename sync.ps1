@@ -59,7 +59,7 @@ function Collect($label, $src, $dst, $isDir) {
 # nvim
 # ==================================================================
 Step "nvim の設定を取り込み"
-Collect "nvim" (Join-Path $ConfigHome "nvim") (Join-Path $DotDir "nvim") $true
+Collect "nvim" (Join-Path $ConfigHome "nvim") (Join-Path $DotDir "shared\nvim") $true
 
 # ==================================================================
 # PowerShell プロファイル
@@ -117,7 +117,7 @@ if (-not $ProfileSrc) {
 }
 
 if ($ProfileSrc) {
-  Collect "PowerShell profile" $ProfileSrc (Join-Path $DotDir "powershell\profile.ps1") $false
+  Collect "PowerShell profile" $ProfileSrc (Join-Path $DotDir "shared\powershell\profile.ps1") $false
 } else {
   Skip "プロファイルが見つかりません（空／旧スタブは取り込みません）"
 }
@@ -126,7 +126,7 @@ if ($ProfileSrc) {
 # VSCode
 # ==================================================================
 Step "VSCode の設定を取り込み"
-Collect "VSCode settings.json" (Join-Path $env:APPDATA "Code\User\settings.json") (Join-Path $DotDir "vscode\settings.json") $false
+Collect "VSCode settings.json" (Join-Path $env:APPDATA "Code\User\settings.json") (Join-Path $DotDir "shared\vscode\settings.json") $false
 
 # ==================================================================
 # Windows Terminal
@@ -140,7 +140,7 @@ $WtCandidates = @(
 )
 $wtSrc = $WtCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($wtSrc) {
-  Collect "Windows Terminal settings.json" $wtSrc (Join-Path $DotDir "wterminal\settings.json") $false
+  Collect "Windows Terminal settings.json" $wtSrc (Join-Path $DotDir "windows\wterminal\settings.json") $false
 } else {
   Skip "Windows Terminal の設定が見つかりません"
 }
@@ -149,7 +149,7 @@ if ($wtSrc) {
 # psmux
 # ==================================================================
 Step "psmux の設定を取り込み"
-Collect "psmux.conf" (Join-Path $ConfigHome "psmux\psmux.conf") (Join-Path $DotDir "psmux\psmux.conf") $false
+Collect "psmux.conf" (Join-Path $ConfigHome "psmux\psmux.conf") (Join-Path $DotDir "windows\psmux\psmux.conf") $false
 
 # ==================================================================
 # Claude Code
@@ -157,7 +157,13 @@ Collect "psmux.conf" (Join-Path $ConfigHome "psmux\psmux.conf") (Join-Path $DotD
 #   認証情報なので絶対に含めない。
 # ==================================================================
 Step "Claude Code の指示書を取り込み"
-Collect "CLAUDE.md" (Join-Path $HOME ".claude\CLAUDE.md") (Join-Path $DotDir "claude\CLAUDE.md") $false
+Collect "CLAUDE.md" (Join-Path $HOME ".claude\CLAUDE.md") (Join-Path $DotDir "shared\claude\CLAUDE.md") $false
+
+# ==================================================================
+# git（共通設定だけ。~/.gitconfig は PC 専用なので取り込まない）
+# ==================================================================
+Step "git の設定を取り込み"
+Collect "git config" (Join-Path $ConfigHome "git\config") (Join-Path $DotDir "shared\git\config") $false
 
 # ==================================================================
 # scoop のアプリ一覧
@@ -185,7 +191,7 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
   # 「CRLF will be replaced by LF」と警告する。ここで LF に揃えておく。
   $json = ($out | ConvertTo-Json -Depth 5) -replace "`r`n", "`n"
 
-  $AppsJson = Join-Path $DotDir "scoop\scoop-apps.json"
+  $AppsJson = Join-Path $DotDir "windows\scoop\scoop-apps.json"
   Info "アプリ $($apps.Count) 個 / バケット $($buckets.Count) 個"
   Info "       -> $AppsJson"
   if (-not $DryRun) {

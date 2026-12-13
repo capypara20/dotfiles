@@ -7,6 +7,8 @@
 *.local.sh
 *.local.lua
 local.gitconfig
+*.local
+.tmux.local.conf
 
 # 認証情報（絶対にコミットしない。念のための保険）
 .credentials.json

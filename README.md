@@ -3,7 +3,13 @@
 Windows と Linux の両方で、同じ設定ファイルを使い回すためのリポジトリ。
 
 新しいPCでは **クローン → スクリプトを1回実行** するだけで、
-nvim・PowerShell・VSCode・scoop・フォント・エージェントスキルの環境が揃う。
+nvim・PowerShell・VSCode・git・tmux・scoop・フォント・エージェントスキルの環境が揃う。
+
+設定は OS ごとのフォルダに分けている。
+
+- `shared/` … Windows・Linux の両方で使う
+- `linux/` … Linux 専用
+- `windows/` … Windows 専用
 
 ---
 
@@ -11,15 +17,17 @@ nvim・PowerShell・VSCode・scoop・フォント・エージェントスキル�
 
 | フォルダ | 中身 | 配置先（Windows） | 配置先（Linux） |
 |---|---|---|---|
-| `nvim/` | Neovim の設定（LazyVim） | `%XDG_CONFIG_HOME%\nvim` | `~/.config/nvim` |
-| `powershell/` | PowerShell プロファイル | `Documents\WindowsPowerShell\profile.ps1`（5.1用）<br>`Documents\PowerShell\profile.ps1`（7用・pwsh があるPCだけ） | `~/.config/powershell/profile.ps1` |
-| `vscode/` | VSCode の `settings.json` | `%APPDATA%\Code\User\settings.json` | `~/.config/Code/User/settings.json` |
-| `scoop/` | scoop で入れるアプリ一覧 | （install.ps1 が読んで一括インストール） | — |
-| `wterminal/` | Windows Terminal の `settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_*\LocalState\` | —（Windows 専用） |
-| `psmux/` | `psmux.conf` | `%XDG_CONFIG_HOME%\psmux\` | `~/.config/psmux/` |
-| `claude/` | Claude Code の `CLAUDE.md` | `~\.claude\CLAUDE.md` | `~/.claude/CLAUDE.md` |
-| `skills/` | エージェントスキルの台帳と自作スキル（Claude Code・Copilot 用） | `~\.claude\skills`・`~\.agents\skills` | `~/.claude/skills`・`~/.agents/skills` |
-| `bash/` | `.bashrc` | — | `~/.bashrc` |
+| `shared/nvim/` | Neovim の設定（LazyVim） | `%XDG_CONFIG_HOME%\nvim` | `~/.config/nvim` |
+| `shared/powershell/` | PowerShell プロファイル | `Documents\WindowsPowerShell\profile.ps1`（5.1用）<br>`Documents\PowerShell\profile.ps1`（7用・pwsh があるPCだけ） | `~/.config/powershell/profile.ps1`（pwsh があるPCだけ） |
+| `shared/vscode/` | VSCode の `settings.json` | `%APPDATA%\Code\User\settings.json` | `~/.config/Code/User/settings.json` |
+| `shared/git/` | git の共通設定 | `%XDG_CONFIG_HOME%\git\config` | `~/.config/git/config` |
+| `shared/claude/` | Claude Code の `CLAUDE.md` | `~\.claude\CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| `shared/skills/` | エージェントスキルの台帳と自作スキル（Claude Code・Copilot 用） | `~\.claude\skills`・`~\.agents\skills` | `~/.claude/skills`・`~/.agents/skills` |
+| `linux/bash/` | `.bashrc` | — | `~/.bashrc` |
+| `linux/tmux/` | `tmux.conf` | — | `~/.tmux.conf` |
+| `windows/scoop/` | scoop で入れるアプリ一覧 | （install.ps1 が読んで一括インストール） | — |
+| `windows/wterminal/` | Windows Terminal の `settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_*\LocalState\` | — |
+| `windows/psmux/` | `psmux.conf`（Windows 版の tmux） | `%XDG_CONFIG_HOME%\psmux\` | — |
 
 ---
 
@@ -27,29 +35,34 @@ nvim・PowerShell・VSCode・scoop・フォント・エージェントスキル�
 
 ```
 dotfiles/
-├─ nvim/                 ← Windows / Linux 共通でそのまま使う
-│   ├─ init.lua
-│   ├─ lazy-lock.json    ← プラグインのバージョン固定ファイル
-│   └─ lua/
-│       ├─ config/
-│       └─ plugins/
-├─ powershell/
-│   └─ profile.ps1
-├─ vscode/
-│   └─ settings.json
-├─ scoop/
-│   └─ scoop-apps.json
-├─ wterminal/            ← Windows 専用
-│   └─ settings.json
-├─ psmux/
-│   └─ psmux.conf
-├─ claude/
-│   └─ CLAUDE.md
-├─ skills/               ← エージェントスキル
-│   ├─ skills.tsv        ← 台帳（1 行 = 1 スキル、タブ区切り）
-│   └─ dotfiles-skills/  ← 自作スキル（1 フォルダ = 1 スキル）
-├─ bash/                 ← Linux 専用
-│   └─ .bashrc
+├─ shared/                ← Windows / Linux 共通
+│   ├─ nvim/
+│   │   ├─ init.lua
+│   │   ├─ lazy-lock.json ← プラグインのバージョン固定ファイル
+│   │   └─ lua/
+│   ├─ powershell/
+│   │   └─ profile.ps1
+│   ├─ vscode/
+│   │   └─ settings.json
+│   ├─ git/
+│   │   └─ config
+│   ├─ claude/
+│   │   └─ CLAUDE.md
+│   └─ skills/            ← エージェントスキル
+│       ├─ skills.tsv     ← 台帳（1 行 = 1 スキル、タブ区切り）
+│       └─ dotfiles-skills/ ← 自作スキル（1 フォルダ = 1 スキル）
+├─ linux/                 ← Linux 専用
+│   ├─ bash/
+│   │   └─ .bashrc
+│   └─ tmux/
+│       └─ tmux.conf
+├─ windows/               ← Windows 専用
+│   ├─ scoop/
+│   │   └─ scoop-apps.json
+│   ├─ wterminal/
+│   │   └─ settings.json
+│   └─ psmux/
+│       └─ psmux.conf
 │
 ├─ install.ps1 / install.sh   ← リポジトリ → PC へ配置する
 ├─ sync.ps1    / sync.sh      ← PC → リポジトリ へ取り込む
@@ -68,9 +81,9 @@ dotfiles/
    ┌────────────────────┐                   ┌────────────────────┐
    │  dotfiles リポジトリ │                   │   実際に使う場所     │
    │                    │  ── install ──▶   │                    │
-   │  nvim/init.lua     │                   │ ~/.config/nvim/... │
-   │  powershell/...    │  ◀──  sync  ──    │ Documents/...      │
-   │  vscode/...        │                   │ %APPDATA%/Code/... │
+   │  shared/nvim/...   │                   │ ~/.config/nvim/... │
+   │  shared/powershell │  ◀──  sync  ──    │ Documents/...      │
+   │  shared/vscode/... │                   │ %APPDATA%/Code/... │
    └────────────────────┘                   └────────────────────┘
             │                                          ▲
             │ git push / git pull                      │ ここを編集する
@@ -107,7 +120,7 @@ cd "$HOME\dotfiles"
    （バケット追加には git が必要なため、この順番にしている）
 3. `RobotoMono Nerd Font` が無ければダウンロードしてインストール（管理者権限は不要）
 4. 設定ファイルを各アプリの場所へコピー
-5. スキル（`skills/skills.tsv` に書いたもの）を配置（`skills.ps1`。詳しくは「スキル」の節）
+5. スキル（`shared/skills/skills.tsv` に書いたもの）を配置（`skills.ps1`。詳しくは「スキル」の節）
 
 **Linux:**
 
@@ -199,13 +212,13 @@ install.ps1 / install.sh
 
 ## スキル（Claude Code・Copilot 用）
 
-エージェントスキル（`SKILL.md`）を、台帳 `skills/skills.tsv` で管理している。
+エージェントスキル（`SKILL.md`）を、台帳 `shared/skills/skills.tsv` で管理している。
 台帳に書いたスキルが、Claude Code と Copilot の両方に入る。
 
 ```
- skills/skills.tsv（台帳）
+ shared/skills/skills.tsv（台帳）
         │  skills.ps1 / skills.sh が読む
-        ├─ 自作スキル（type = own）… skills/<名前>/ をコピーする
+        ├─ 自作スキル（type = own）… shared/skills/<名前>/ をコピーする
         └─ 公開スキル（type = npx）… npx skills が GitHub から取ってくる
         ▼
  ~/.claude/skills   … Claude Code が読む
@@ -228,12 +241,12 @@ install.ps1 / install.sh
 ### スキルを増やす・減らす
 
 ```powershell
-# 1. 台帳に 1 行足す（減らすときは行を消す）。自作なら skills/<名前>/SKILL.md も作る
+# 1. 台帳に 1 行足す（減らすときは行を消す）。自作なら shared/skills/<名前>/SKILL.md も作る
 # 2. 予行演習してから本番
 .\skills.ps1 -DryRun
 .\skills.ps1
 # 3. コミットして push
-git add skills
+git add shared/skills
 git commit -m "スキル xxx を追加"
 git push
 ```
@@ -260,7 +273,7 @@ git push
   `synced/`（claude.ai からの同期）や手で入れたスキルには触らない
 - 置き先に同じ名前の管理外フォルダがあると、警告を出して飛ばす
 - 台帳にタブ区切りでない行があると、その行は警告して飛ばす。そういう回は、安全のためスキルを削除しない
-- スキルの中身はリポジトリ側（`skills/<名前>/`）で編集する。置き先を直接編集しても次の実行で上書きされる。
+- スキルの中身はリポジトリ側（`shared/skills/<名前>/`）で編集する。置き先を直接編集しても次の実行で上書きされる。
   sync の対象ではない
 - 公開スキルには Node.js が必要（Windows は scoop の `nodejs-lts`）。npx skills は `--copy` を付け、
   利用状況の送信を止める `DISABLE_TELEMETRY=1` をつけて呼んでいる
@@ -289,13 +302,27 @@ Linux の bash も同じ仕組みで、**`~/.bashrc.local`** に書く。
   export PATH="$HOME/tools/ghidra:$PATH"
   ```
 
+ほかの設定も、PC専用のファイルがあれば読む。
+
+| 設定 | 共通（dotfiles から配る） | PC専用（Git に入れない・あれば読む） |
+|---|---|---|
+| PowerShell | `profile.ps1` | `~/.config/powershell/profile.local.ps1` |
+| bash | `~/.bashrc` | `~/.bashrc.local` |
+| tmux | `~/.tmux.conf` | `~/.tmux.local.conf` |
+| git | `~/.config/git/config` | `~/.gitconfig` |
+
+- **git は2か所から読む。** 両方に同じ項目があれば `~/.gitconfig` が勝つ。
+  - `git config --global` や `gh auth` のログイン設定は `~/.gitconfig` に書かれるので、そのPC専用になる
+  - install は `~/.gitconfig` に触らない
+- 秘密情報（トークン・社内ホスト名など）はリポジトリに入れず、PC専用のファイルに書く
+
 ### PowerShell プロファイルが2枚ある理由
 
 Windows PowerShell 5.1 と PowerShell 7 (pwsh) では `$PROFILE` の場所が違うため、
 両方の `CurrentUserAllHosts`（= `profile.ps1`）に同じものを配る。
 
 ```
- dotfiles/powershell/profile.ps1      ← 編集するのはここだけ（Git 管理）
+ dotfiles/shared/powershell/profile.ps1 ← 編集するのはここだけ（Git 管理）
         │ install.ps1 がコピー
         ├──────────────────────┐
  Documents\WindowsPowerShell\    Documents\PowerShell\

@@ -2,8 +2,8 @@
 # Windows 用 スキル配置スクリプト（コピー方式）
 #
 # やること:
-#   (1) 台帳（skills\skills.tsv）を読む
-#   (2) 自作スキル（skills\<名前>\）を、各ツールが読む場所へ「コピー」する
+#   (1) 台帳（shared\skills\skills.tsv）を読む
+#   (2) 自作スキル（shared\skills\<名前>\）を、各ツールが読む場所へ「コピー」する
 #   (3) 公開スキルを npx skills で入れる
 #   (4) 台帳から消したスキル・選択で外したスキルを片付ける
 #       （消すのは、このスクリプトが入れたものだけ）
@@ -370,7 +370,7 @@ function Remove-SkillFolder {
 
 # ==================================================================
 # 計画を実行する
-#   自作スキル（own）: リポジトリの skills\<名前>\ を置き先へコピー（退避は作らない）
+#   自作スキル（own）: リポジトリの shared\skills\<名前>\ を置き先へコピー（退避は作らない）
 #   公開スキル（npx）: npx skills add / remove を呼ぶ（--copy でコピーして置いてもらう）
 #   返すのは、実行後の記録（Installed）と件数（Counts）
 # ==================================================================
@@ -421,7 +421,7 @@ function Invoke-SkillPlan {
     $label = "$($a.Name)（$($a.Target)）"
     $entry = [pscustomobject]@{ Target = $a.Target; Name = $a.Name; Type = 'own' }
 
-    $src = Join-Path (Join-Path $RepoDir 'skills') $a.Name
+    $src = Join-Path (Join-Path $RepoDir 'shared\skills') $a.Name
     if (-not (Test-Path -LiteralPath $src -PathType Container)) {
       Write-Warning "${label}: リポジトリに $src がないので飛ばします"
       $counts.Error++
@@ -553,7 +553,7 @@ function Invoke-SkillsMain {
 
   $repo    = Get-SkillsRepo
   $homeDir = Get-SkillsHome
-  $ledgerPath = Join-Path (Join-Path $repo 'skills') 'skills.tsv'
+  $ledgerPath = Join-Path $repo 'shared\skills\skills.tsv'
   $stateDir   = Join-Path $homeDir '.dotfiles-skills'
 
   Step "スキルを配置"

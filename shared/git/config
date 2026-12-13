@@ -1,0 +1,40 @@
+# ~/.config/git/config — 共通の git 設定（全PC共通。dotfiles から配る）
+#
+# git は設定を2か所から読む。両方に同じ項目があれば ~/.gitconfig が勝つ。
+#   ~/.config/git/config … このファイル（共通）
+#   ~/.gitconfig         … PC専用（gh のログイン設定など。git config --global もここに書く）
+
+[user]
+	name = capypara20
+	email = roze2000soora@gmail.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	# コミット時に CRLF を LF に直す（取り出すときは変換しない）
+	autocrlf = input
+	editor = nvim
+
+[color]
+	ui = auto
+
+[pull]
+	# pull 時に余計なマージコミットを作らない
+	ff = only
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	lg = log --oneline --graph --decorate -20
+	last = log -1 HEAD
+	unstage = reset HEAD --
