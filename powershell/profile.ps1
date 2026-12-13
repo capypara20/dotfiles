@@ -54,7 +54,19 @@ function gl { git log --oneline --graph --decorate -20 }
 function v { nvim @args }                           # v ファイル名 で nvim 起動
 
 # dotfiles フォルダへ一瞬で移動
-function dot { Set-Location (Join-Path $HOME "dotfiles") }
+#   環境変数 DOTFILES_DIR があればそこへ。無ければよくある置き場所を順に探す
+function dot {
+  $candidates = @(
+    $env:DOTFILES_DIR
+    (Join-Path $HOME "dotfiles")
+    (Join-Path $HOME "src\dotfiles")
+    (Join-Path $HOME "Developer\dotfiles")
+  )
+  foreach ($dir in $candidates) {
+    if ($dir -and (Test-Path $dir)) { Set-Location $dir; return }
+  }
+  Write-Host "dotfiles が見つかりません。環境変数 DOTFILES_DIR に場所を設定してください" -ForegroundColor Yellow
+}
 
 # ------------------------------------------------------------------
 # PSReadLine（入力補助）

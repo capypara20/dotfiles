@@ -116,7 +116,7 @@ if ! shopt -oq posix; then
   fi
 fi
 
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"   # Rust（入っているPCだけ）
 alias python=python3
 
 # ==================================================================
@@ -172,8 +172,15 @@ PS1+="${COLOR_GREEN}(ｯ･ω･)ｯ "      # 絵文字
 PS1+="\$(parse_git_branch)"         # gitブランチ名
 PS1+="${COLOR_RESET}"
 PS1+="$ "                           # 入力プロンプト
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS=@im=fcitx
+# 日本語入力: fcitx が入っているPCだけ設定する
+# （fcitx が無いのに設定すると、日本語入力が効かなくなることがある）
+if command -v fcitx5 >/dev/null 2>&1 || command -v fcitx >/dev/null 2>&1; then
+    export GTK_IM_MODULE=fcitx
+    export QT_IM_MODULE=fcitx
+    export XMODIFIERS=@im=fcitx
+fi
 
 alias ime-check="gsettings get org.gnome.desktop.input-sources sources"
+
+# このPCだけの設定（Git には入れない）。ファイルがあれば読む
+[ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"
